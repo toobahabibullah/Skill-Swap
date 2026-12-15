@@ -2,6 +2,8 @@
 
 SkillSwap is a responsive student-to-student skill exchange platform built with React, Vite, Tailwind CSS, Lucide React, and LocalStorage. Students offer what they know and learn what they want through reciprocal exchanges.
 
+DEMO VIDEO LINK : https://drive.google.com/file/d/1fToBxr5SkNGect3ntpdcX_ApFIzfcYZw/view?usp=sharing
+
 ## Features
 
 1. **Student profiles** — create and edit a profile with required academic details, bio, and multiple offered and desired skills.
@@ -30,11 +32,3 @@ Match insight and request icebreaker generation use the Gemini `generateContent`
 
 Student profiles, the active demo account, and exchange requests persist in browser LocalStorage. Use **Switch account** in the sidebar to try both sides of a request.
 
-## Demo accounts
-
-The app seeds ten realistic Pakistani university student profiles. The official reciprocal example is:
-
-- **Tooba** — offers Graphic Designing; wants Python Programming.
-- **Yasir** — offers Python Programming; wants Graphic Designing.
-
-Additional profiles include Sana Ali (University of the Punjab), Hamza Khan (COMSATS), Ayesha Noor (BNU), Bilal Ahmed (IBA Karachi), Zara Malik (University of Karachi), Usman Raza (GCU Lahore), Mariam Siddiqui (Aga Khan University), and Farhan Javed (UET Lahore). Some students intentionally have one-way overlaps so the recommendation list demonstrates reciprocal-only matching.
