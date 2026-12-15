@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import {
-  ArrowDownLeft, ArrowLeftRight, ArrowRight, Bell, BookOpen, Check, CheckCircle2,
+  ArrowLeftRight, ArrowRight, Bell, BookOpen, Check, CheckCircle2,
   ChevronDown, ChevronRight, CircleHelp, Compass, GraduationCap, Handshake, Heart,
-  Lightbulb, LoaderCircle, LogOut, Menu, MessageCircle, Plus, Search, Send, Sparkles,
+  Lightbulb, LoaderCircle, Menu, Plus, Search, Send, Sparkles,
   Target, UserRound, Users, X, XCircle,
 } from 'lucide-react'
 import { categories, findReciprocalMatches, getSkillCategory, getReciprocalMatch, normalizeSkill } from './services/matching'
@@ -41,17 +41,20 @@ const avatarColors = {
 function Avatar({ student, size = 'md' }) {
   const initials = (student?.name || '?').split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()
   const dimensions = size === 'lg' ? 'h-14 w-14 text-lg' : size === 'sm' ? 'h-9 w-9 text-xs' : 'h-11 w-11 text-sm'
-  return <div className={`flex shrink-0 items-center justify-center rounded-2xl font-bold ${dimensions} ${avatarColors[student?.color] || avatarColors.blue}`}>{initials}</div>
+  return <div className={`student-avatar flex shrink-0 items-center justify-center rounded-2xl font-bold ${dimensions} ${avatarColors[student?.color] || avatarColors.blue}`}>{initials}</div>
 }
 
 function SkillTag({ children, tone = 'blue' }) {
   const styles = {
-    blue: 'bg-blue-50 text-blue-700 ring-blue-100',
-    purple: 'bg-violet-50 text-violet-700 ring-violet-100',
-    green: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
+    blue: 'bg-pastel-sky text-blue-700 ring-blue-100',
+    purple: 'bg-pastel-lavender text-violet-700 ring-violet-100',
+    green: 'bg-pastel-mint text-emerald-700 ring-emerald-100',
+    orange: 'bg-pastel-coral text-orange-700 ring-orange-100',
+    yellow: 'bg-pastel-yellow text-amber-700 ring-amber-100',
+    mauve: 'bg-pastel-mauve text-fuchsia-700 ring-fuchsia-100',
     gray: 'bg-slate-100 text-slate-600 ring-slate-200',
   }
-  return <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${styles[tone]}`}>{children}</span>
+  return <span className={`skill-pill inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${styles[tone] || styles.blue}`}>{children}</span>
 }
 
 function SectionHeading({ eyebrow, title, description, action }) {
@@ -250,11 +253,11 @@ function App() {
   const pageTitle = navItems.find((item) => item.id === page)?.label || 'Overview'
 
   return (
-    <div className="app-shell flex bg-[#f6f7fb] text-slate-800">
-      <aside className={`sidebar fixed inset-y-0 left-0 z-30 flex flex-col overflow-y-auto border-r border-slate-200/80 bg-white px-5 py-6 transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${mobileNavOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+    <div className="app-shell flex text-slate-800">
+      <aside className={`sidebar fixed inset-y-0 left-0 z-30 flex flex-col overflow-y-auto border-r border-slate-200/80 bg-white/90 px-5 py-6 shadow-soft backdrop-blur-xl transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${mobileNavOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="flex items-center justify-between px-1">
           <button className="flex items-center gap-2.5" onClick={() => { setPage('overview'); setMobileNavOpen(false) }} aria-label="SkillSwap home">
-            <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-gradient-to-br from-blue-600 to-violet-600 text-white shadow-lg shadow-blue-200"><ArrowLeftRight size={21} strokeWidth={2.5} /></span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-violet-600 text-white shadow-lg shadow-violet-200"><ArrowLeftRight size={21} strokeWidth={2.5} /></span>
             <span className="display-font text-lg font-extrabold tracking-tight text-slate-900">Skill<span className="text-blue-600">Swap</span></span>
           </button>
           <button className="rounded-lg p-2 text-slate-500 lg:hidden" onClick={() => setMobileNavOpen(false)} aria-label="Close menu"><X size={19} /></button>
@@ -264,7 +267,7 @@ function App() {
           <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[.17em] text-slate-400">Workspace</p>
           <nav className="space-y-1">
             {navItems.map(({ id, label, icon: Icon }) => (
-              <button key={id} onClick={() => { setPage(id); setProfileDraft(null); setMobileNavOpen(false) }} className={`nav-item flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold ${page === id ? 'bg-blue-50 text-blue-700' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'}`}>
+              <button key={id} onClick={() => { setPage(id); setProfileDraft(null); setMobileNavOpen(false) }} className={`nav-item flex w-full items-center gap-3 rounded-full px-3.5 py-3 text-left text-sm font-semibold ${page === id ? 'bg-gradient-to-r from-blue-600 to-violet-600 text-white shadow-md shadow-violet-200' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'}`}>
                 <Icon size={18} strokeWidth={page === id ? 2.4 : 1.9} />
                 <span>{label}</span>
                 {id === 'exchanges' && incoming.length > 0 && <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] font-bold text-white">{incoming.length}</span>}
@@ -273,7 +276,7 @@ function App() {
           </nav>
         </div>
 
-        <div className="mt-8 rounded-2xl bg-gradient-to-br from-[#eef5ff] to-[#f3efff] p-4">
+        <div className="mt-8 rounded-3xl border border-violet-100 bg-gradient-to-br from-pastel-sky to-pastel-lavender p-4">
           <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm"><Sparkles size={16} /></div>
           <p className="text-sm font-bold text-slate-800">Learn by sharing</p>
           <p className="mt-1 text-xs leading-5 text-slate-500">The best way to learn is together. Find your next skill partner.</p>
@@ -281,35 +284,36 @@ function App() {
         </div>
 
         <div className="mt-auto border-t border-slate-100 pt-4">
-          <label htmlFor="account-switcher" className="mb-2 block px-1 text-[10px] font-bold uppercase tracking-[.17em] text-slate-400">Switch account</label>
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-2">
-            <Avatar student={me} size="sm" />
-            <select id="account-switcher" value={currentUserId} onChange={(event) => switchUser(event.target.value)} className="min-w-0 flex-1 appearance-none bg-transparent text-xs font-semibold text-slate-700 outline-none" aria-label="Switch account">
-              {students.map((student) => <option key={student.id} value={student.id}>{student.name || 'New student'}</option>)}
-            </select>
-            <ChevronDown size={14} className="shrink-0 text-slate-400" />
-          </div>
-          <button onClick={startNewProfile} className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-blue-200 py-2 text-xs font-bold text-blue-700 transition hover:border-blue-400 hover:bg-blue-50"><Plus size={14} /> Create student profile</button>
+          <button onClick={startNewProfile} className="flex w-full items-center justify-center gap-2 rounded-full border border-dashed border-blue-200 py-2.5 text-xs font-bold text-blue-700 transition hover:border-blue-400 hover:bg-blue-50"><Plus size={14} /> Create student profile</button>
           <div className="mt-4 flex items-center justify-between px-1 text-[11px] text-slate-400"><span>Made for campus, with care</span><CircleHelp size={14} /></div>
         </div>
       </aside>
 
       {mobileNavOpen && <button className="modal-backdrop fixed inset-0 z-20 lg:hidden" aria-label="Close navigation" onClick={() => setMobileNavOpen(false)} />}
       <main className="main-content min-w-0 flex-1 px-4 pb-10 pt-4 sm:px-7 sm:pt-6 lg:mx-auto lg:px-10 lg:pt-8">
-        <header className="mb-7 flex items-center justify-between">
+        <header className="mb-7 flex items-center justify-between gap-3 rounded-3xl border border-white/80 bg-white/75 px-4 py-3 shadow-soft backdrop-blur-xl sm:px-5">
           <div className="flex items-center gap-3">
-            <button onClick={() => setMobileNavOpen(true)} className="rounded-xl border border-slate-200 bg-white p-2.5 text-slate-600 lg:hidden" aria-label="Open menu"><Menu size={19} /></button>
+            <button onClick={() => setMobileNavOpen(true)} className="rounded-2xl border border-slate-200 bg-white p-2.5 text-slate-600 lg:hidden" aria-label="Open menu"><Menu size={19} /></button>
             <div>
               <div className="flex items-center gap-2 text-xs font-medium text-slate-400"><span>Workspace</span><ChevronRight size={12} /><span className="text-slate-600">{pageTitle}</span></div>
               <p className="mt-1 text-sm font-semibold text-slate-700">Good to see you, {me?.name?.startsWith('Student ') ? me.name : me?.name?.split(' ')[0] || 'there'} <span aria-hidden="true">✦</span></p>
             </div>
           </div>
-          <button onClick={() => { setPage('exchanges'); setMobileNavOpen(false) }} className="relative rounded-xl border border-slate-200 bg-white p-2.5 text-slate-500 transition hover:border-blue-200 hover:text-blue-600" aria-label="View requests">
-            <Bell size={18} />{incoming.length > 0 && <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white" />}
-          </button>
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <button onClick={() => { setPage('exchanges'); setMobileNavOpen(false) }} className="relative rounded-2xl border border-slate-200 bg-white p-2.5 text-slate-500 transition hover:border-blue-200 hover:text-blue-600" aria-label="View requests">
+              <Bell size={18} />{incoming.length > 0 && <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white" />}
+            </button>
+            <label htmlFor="account-switcher" className="flex min-w-0 items-center gap-2 rounded-full border border-slate-200 bg-white p-1.5 pr-3 shadow-sm sm:gap-2.5">
+              <Avatar student={me} size="sm" />
+              <select id="account-switcher" value={currentUserId} onChange={(event) => switchUser(event.target.value)} className="w-24 min-w-0 appearance-none bg-transparent text-xs font-bold text-slate-700 outline-none sm:w-36" aria-label="Switch account">
+                {students.map((student) => <option key={student.id} value={student.id}>{student.name || 'New student'}</option>)}
+              </select>
+              <ChevronDown size={14} className="hidden shrink-0 text-slate-400 sm:block" />
+            </label>
+          </div>
         </header>
 
-        {page === 'overview' && <Overview me={me} matches={matches} students={others} requests={{ incoming, outgoing, accepted, completed }} onNavigate={setPage} onView={viewStudent} onRequest={openRequest} onNewProfile={startNewProfile} />}
+        {page === 'overview' && <Overview me={me} matches={matches} students={others} requests={{ incoming, outgoing, accepted, completed }} insights={insights} aiLoading={aiLoading} onInsight={generateInsight} onNavigate={setPage} onView={viewStudent} onRequest={openRequest} onNewProfile={startNewProfile} />}
         {page === 'marketplace' && <Marketplace students={filteredStudents} query={query} setQuery={setQuery} category={category} setCategory={setCategory} onView={viewStudent} onRequest={openRequest} />}
         {page === 'matches' && <Matches matches={matches} insights={insights} aiLoading={aiLoading} onInsight={generateInsight} onRequest={openRequest} />}
         {page === 'exchanges' && <Exchanges me={me} students={students} incoming={incoming} outgoing={outgoing} accepted={accepted} completed={completed} onStatus={updateRequestStatus} onComplete={markCompleted} />}
@@ -320,60 +324,104 @@ function App() {
         {modal.type === 'student' && <StudentModal student={modal.student} currentUser={me} onRequest={() => openRequest(modal.student)} onClose={() => setModal(null)} />}
         {modal.type === 'request' && <RequestModal modal={modal} setModal={setModal} currentUser={me} onSend={sendRequest} onGenerate={generateMessage} aiLoading={aiLoading === 'message'} />}
       </Modal>}
-      {toast && <div role="status" className="toast-in fixed bottom-5 right-5 z-50 flex max-w-[calc(100vw-2.5rem)] items-center gap-2.5 rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-xl"><CheckCircle2 size={18} className="shrink-0 text-emerald-400" />{toast}</div>}
+      {toast && <div role="status" className="toast-in fixed bottom-5 right-5 z-50 flex max-w-[calc(100vw-2.5rem)] items-center gap-2.5 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-xl"><CheckCircle2 size={18} className="shrink-0 text-emerald-400" />{toast}</div>}
     </div>
   )
 }
 
-function Overview({ me, matches, students, requests, onNavigate, onView, onRequest, onNewProfile }) {
+function Overview({ me, matches, students, requests, insights, aiLoading, onInsight, onNavigate, onView, onRequest, onNewProfile }) {
   const stats = [
     { label: 'Potential matches', value: matches.length, icon: Heart, color: 'text-violet-600 bg-violet-50' },
     { label: 'Pending requests', value: requests.incoming.length + requests.outgoing.length, icon: Send, color: 'text-blue-600 bg-blue-50' },
     { label: 'Active exchanges', value: requests.accepted.length, icon: ArrowLeftRight, color: 'text-emerald-600 bg-emerald-50' },
     { label: 'Completed', value: requests.completed.length, icon: CheckCircle2, color: 'text-amber-600 bg-amber-50' },
   ]
+  const statusCounts = [
+    { label: 'Pending', value: requests.incoming.length + requests.outgoing.length, color: 'bg-blue-500' },
+    { label: 'Accepted', value: requests.accepted.length, color: 'bg-emerald-400' },
+    { label: 'Completed', value: requests.completed.length, color: 'bg-violet-500' },
+  ]
+  const statusTotal = statusCounts.reduce((total, status) => total + status.value, 0)
+  const floatingSkills = students.slice(0, 3)
+    .map((student, index) => ({ student, skill: student.offers?.[0], tone: ['bg-pastel-mint', 'bg-pastel-yellow', 'bg-pastel-lavender'][index] }))
+    .filter(({ skill }) => skill)
   return (
     <>
-      <section className="relative mb-7 overflow-hidden rounded-[26px] bg-gradient-to-br from-[#183e9b] via-[#2857c9] to-[#6548d8] p-6 text-white shadow-xl shadow-blue-200/50 sm:p-8">
-        <div className="absolute -right-12 -top-20 h-64 w-64 rounded-full border-[38px] border-white/5" />
-        <div className="absolute bottom-[-80px] right-[22%] h-48 w-48 rounded-full bg-violet-400/20 blur-3xl" />
-        <div className="relative max-w-2xl">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-blue-50 ring-1 ring-white/15"><Sparkles size={14} /> Your campus, connected</div>
-          <h1 className="display-font text-2xl font-extrabold leading-tight sm:text-4xl">Trade what you know.<br className="hidden sm:block" /> Learn what you love.</h1>
-          <p className="mt-3 max-w-lg text-sm leading-6 text-blue-100 sm:text-base">Your next skill partner might be sitting just a few seats away. Find students who want to learn what you can teach.</p>
-          <button onClick={() => onNavigate('matches')} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-blue-700 shadow-sm transition hover:bg-blue-50">See my matches <ArrowRight size={16} /></button>
+      <section className="relative mb-7 overflow-hidden rounded-3xl border border-white bg-white p-6 text-slate-900 shadow-soft ring-1 ring-violet-100/70 sm:p-8 lg:min-h-[330px] lg:p-10">
+        <div className="absolute -right-16 -top-24 h-72 w-72 rounded-full border-[42px] border-violet-100/70" />
+        <div className="absolute bottom-[-110px] right-[26%] h-64 w-64 rounded-full bg-blue-200/35 blur-3xl" />
+        <div className="relative z-10 max-w-2xl lg:max-w-[58%]">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-pastel-lavender px-3 py-1.5 text-xs font-semibold text-violet-700"><Sparkles size={14} /> Your campus, connected</div>
+          <h1 className="display-font text-3xl font-extrabold leading-[1.13] tracking-tight sm:text-4xl lg:text-5xl">Trade Skills,<br className="sm:hidden" /> <span className="gradient-text">Not Money.</span></h1>
+          <p className="mt-3 max-w-lg text-sm leading-6 text-slate-500 sm:text-base">Share what you know, discover what you love, and find your people along the way.</p>
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            <button onClick={() => onNavigate('marketplace')} className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700">Explore skills <ArrowRight size={16} /></button>
+            <button onClick={() => onNavigate('matches')} className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition hover:border-violet-200 hover:bg-violet-50">See my matches</button>
+          </div>
+          <div className="mt-7 flex flex-wrap gap-x-4 gap-y-2 text-[10px] font-semibold text-slate-500 sm:gap-x-5 sm:text-xs">
+            {['100% Free', 'Verified Students', 'Real Skill Matches', 'No Payments'].map((badge) => <span key={badge} className="inline-flex items-center gap-1.5"><CheckCircle2 size={13} className="text-emerald-500" />{badge}</span>)}
+          </div>
         </div>
-        <div className="absolute bottom-8 right-10 hidden items-center gap-3 rounded-2xl bg-white/10 p-3 ring-1 ring-white/15 backdrop-blur-md xl:flex">
-          <div className="flex -space-x-2"><Avatar student={students[0]} size="sm" /><Avatar student={students[1]} size="sm" /><Avatar student={students[2]} size="sm" /></div>
-          <p className="text-xs font-semibold text-white/90">Students learning together</p>
+        <div className="relative mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:absolute lg:bottom-8 lg:right-8 lg:mt-0 lg:w-[34%] lg:grid-cols-2">
+          {floatingSkills.map(({ student, skill, tone }, index) => <div key={student.id} className={`flex min-w-0 items-center gap-2.5 rounded-2xl ${tone} p-3 text-slate-800 shadow-lg ${index === 2 ? 'col-span-2 sm:col-span-1 lg:col-span-2 lg:ml-8' : ''}`}>
+            <Avatar student={student} size="sm" />
+            <div className="min-w-0"><p className="truncate text-[10px] font-semibold text-slate-500">{student.name}</p><p className="truncate text-xs font-extrabold sm:text-sm">{skill}</p></div>
+          </div>)}
         </div>
       </section>
 
-      <div className="mb-8 grid grid-cols-2 gap-3 xl:grid-cols-4">
-        {stats.map(({ label, value, icon: Icon, color }) => <div key={label} className="soft-shadow rounded-2xl border border-slate-100 bg-white p-4 sm:p-5"><div className="flex items-center justify-between"><span className={`flex h-9 w-9 items-center justify-center rounded-xl ${color}`}><Icon size={18} /></span><span className="text-xs text-slate-400">Your activity</span></div><p className="display-font mt-4 text-2xl font-extrabold text-slate-900">{value}</p><p className="mt-1 text-xs font-medium text-slate-500 sm:text-sm">{label}</p></div>)}
+      <div className="mb-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
+        {stats.map(({ label, value, icon: Icon, color }) => <div key={label} className="card-hover soft-shadow rounded-3xl border border-slate-100 bg-white p-4 sm:p-5"><div className="flex items-center justify-between"><span className={`flex h-10 w-10 items-center justify-center rounded-2xl ${color}`}><Icon size={19} /></span><span className="hidden text-[10px] font-semibold uppercase tracking-wide text-slate-400 sm:inline">Your activity</span></div><p className="display-font mt-4 text-3xl font-extrabold text-slate-900 sm:text-4xl">{value}</p><p className="mt-1 text-xs font-semibold text-slate-500 sm:text-sm">{label}</p></div>)}
       </div>
 
-      <section className="mb-8">
-        <div className="mb-4 flex items-end justify-between gap-3"><div><p className="mb-1 text-xs font-bold uppercase tracking-[.15em] text-blue-600">A great place to start</p><h2 className="display-font text-xl font-extrabold text-slate-900">Your best matches</h2></div><button onClick={() => onNavigate('matches')} className="inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:text-blue-900">All matches <ArrowRight size={14} /></button></div>
-        {matches.length ? <div className="grid gap-4 lg:grid-cols-2">{matches.slice(0, 2).map(({ student, match }) => <MatchCard key={student.id} student={student} match={match} compact onRequest={() => onRequest(student)} />)}</div> : <EmptyState icon={Target} title="Let's find your first skill match" text="Add a few skills you want to learn and offer on your profile to find a student with a reciprocal match." action={<button onClick={onNewProfile} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700">Complete my profile</button>} />}
+      <section className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-[1.05fr_.95fr]">
+        <div className="soft-shadow rounded-3xl border border-slate-100 bg-white p-5 sm:p-6">
+          <div className="mb-5 flex items-start justify-between gap-3"><div><p className="mb-1 text-[10px] font-bold uppercase tracking-[.15em] text-blue-600">Your activity</p><h2 className="display-font text-xl font-extrabold text-slate-900">Exchange progress</h2></div><span className="rounded-full bg-pastel-lavender px-3 py-1 text-[10px] font-bold text-violet-700">{statusTotal} total</span></div>
+          <div className="flex h-3 overflow-hidden rounded-full bg-slate-100">
+            {statusCounts.map((status) => <span key={status.label} className={`${status.color} transition-all duration-500`} style={{ width: `${statusTotal ? (status.value / statusTotal) * 100 : 0}%` }} />)}
+          </div>
+          <div className="mt-5 grid grid-cols-3 gap-2">
+            {statusCounts.map((status) => <div key={status.label} className="min-w-0"><div className="flex items-center gap-1.5"><span className={`h-2 w-2 shrink-0 rounded-full ${status.color}`} /><span className="truncate text-[10px] font-semibold text-slate-500 sm:text-xs">{status.label}</span></div><p className="display-font mt-1.5 pl-3.5 text-xl font-extrabold text-slate-900">{status.value}</p></div>)}
+          </div>
+        </div>
+        {matches.length ? <article className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#5b4dff] to-[#7c3aed] p-5 text-white shadow-lg shadow-violet-200/60 sm:p-6">
+          <div className="absolute -right-10 -top-12 h-36 w-36 rounded-full border-[22px] border-white/10" />
+          <div className="relative flex items-start justify-between gap-3">
+            <div><p className="mb-1 text-[10px] font-bold uppercase tracking-[.16em] text-violet-100">Top recommended match</p><h2 className="display-font text-xl font-extrabold">{matches[0].student.name}</h2><p className="mt-1 line-clamp-1 text-xs text-violet-100">{matches[0].student.university}</p></div>
+            <div className="shrink-0 rounded-2xl bg-white/15 px-3 py-2 text-center ring-1 ring-white/20"><p className="display-font text-2xl font-extrabold">{matches[0].match.score}%</p><p className="text-[9px] font-bold uppercase tracking-wide text-violet-100">match</p></div>
+          </div>
+          <div className="relative my-5 rounded-2xl bg-white/10 p-3.5 ring-1 ring-white/15">
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-violet-100">A fair exchange</p>
+            <div className="flex flex-wrap items-center gap-2"><SkillTag tone="yellow">{matches[0].match.youCanTeach[0]}</SkillTag><ArrowLeftRight size={15} className="text-white/80" /><SkillTag tone="mint">{matches[0].match.theyCanTeach[0]}</SkillTag></div>
+          </div>
+          <button onClick={() => onRequest(matches[0].student)} className="relative inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-violet-800 transition hover:bg-violet-50">Connect with {matches[0].student.name.split(' ')[0]} <ArrowRight size={14} /></button>
+        </article> : <div className="flex items-center rounded-3xl border border-slate-100 bg-white p-5 shadow-soft"><EmptyState icon={Target} title="Let's find your first skill match" text="Add skills you want to learn and offer to find a student with a reciprocal match." action={<button onClick={onNewProfile} className="rounded-full bg-blue-600 px-4 py-2 text-sm font-bold text-white">Complete my profile</button>} /></div>}
       </section>
+
+      {matches.length > 1 && <section className="mb-8">
+        <div className="mb-4 flex items-end justify-between gap-3"><div><p className="mb-1 text-xs font-bold uppercase tracking-[.15em] text-blue-600">A great place to start</p><h2 className="display-font text-xl font-extrabold text-slate-900">More matches for you</h2></div><button onClick={() => onNavigate('matches')} className="inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:text-blue-900">All matches <ArrowRight size={14} /></button></div>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">{matches.slice(1, 3).map(({ student, match }) => <MatchCard key={student.id} student={student} match={match} compact insights={insights} aiLoading={aiLoading} onInsight={onInsight} onRequest={() => onRequest(student)} />)}</div>
+      </section>}
 
       <section>
         <div className="mb-4 flex items-end justify-between gap-3"><div><p className="mb-1 text-xs font-bold uppercase tracking-[.15em] text-blue-600">Meet your community</p><h2 className="display-font text-xl font-extrabold text-slate-900">New around campus</h2></div><button onClick={() => onNavigate('marketplace')} className="inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:text-blue-900">Explore all <ArrowRight size={14} /></button></div>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{students.slice(0, 3).map((student) => <StudentCard key={student.id} student={student} onView={() => onView(student)} onRequest={() => onView(student)} />)}</div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">{students.slice(0, 3).map((student) => <StudentCard key={student.id} student={student} onView={() => onView(student)} onRequest={() => onView(student)} />)}</div>
       </section>
     </>
   )
 }
 
-function StudentCard({ student, onView, onRequest }) {
+function StudentCard({ student, onView, onRequest, onSwap }) {
   return (
-    <article className="card-hover soft-shadow rounded-2xl border border-slate-100 bg-white p-5">
+    <article className="card-hover soft-shadow rounded-3xl border border-slate-100 bg-white p-5 sm:p-6">
       <div className="flex items-start gap-3"><Avatar student={student} /><div className="min-w-0 flex-1"><h3 className="truncate font-bold text-slate-900">{student.name}</h3><p className="mt-0.5 truncate text-xs text-slate-500">{student.department} · {student.semester}</p></div><button onClick={onView} aria-label={`View ${student.name}'s profile`} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-50 hover:text-blue-600"><ChevronRight size={18} /></button></div>
       <p className="mt-3 line-clamp-2 min-h-10 text-xs leading-5 text-slate-500">{student.bio}</p>
-      <div className="mt-4"><p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">Can teach</p><div className="flex flex-wrap gap-1.5">{student.offers.slice(0, 3).map((skill) => <SkillTag key={skill}>{skill}</SkillTag>)}</div></div>
-      <div className="mt-3"><p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">Wants to learn</p><div className="flex flex-wrap gap-1.5">{student.wants.slice(0, 3).map((skill) => <SkillTag key={skill} tone="purple">{skill}</SkillTag>)}</div></div>
-      <button onClick={onRequest} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 py-2.5 text-xs font-bold text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700">View profile <ArrowRight size={14} /></button>
+      <div className="mt-4"><p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">Offers</p><div className="flex flex-wrap gap-1.5">{student.offers.slice(0, 3).map((skill) => <SkillTag key={skill}>{skill}</SkillTag>)}</div></div>
+      <div className="mt-3"><p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">Wants</p><div className="flex flex-wrap gap-1.5">{student.wants.slice(0, 3).map((skill) => <SkillTag key={skill} tone="orange">{skill}</SkillTag>)}</div></div>
+      <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+        <button onClick={onRequest} className="flex flex-1 items-center justify-center gap-2 rounded-full border border-slate-200 py-2.5 text-xs font-bold text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700">View Profile</button>
+        {onSwap && <button onClick={onSwap} className="flex flex-1 items-center justify-center gap-2 rounded-full bg-blue-600 py-2.5 text-xs font-bold text-white transition hover:bg-blue-700"><ArrowLeftRight size={14} /> Request Swap</button>}
+      </div>
     </article>
   )
 }
@@ -382,12 +430,14 @@ function Marketplace({ students, query, setQuery, category, setCategory, onView,
   return (
     <>
       <SectionHeading eyebrow="Find your people" title="Skill marketplace" description="Explore students who are ready to teach what they know and learn something new from you." />
-      <div className="soft-shadow mb-5 flex flex-col gap-3 rounded-2xl border border-slate-100 bg-white p-3 sm:flex-row sm:p-4">
-        <label className="flex flex-1 items-center gap-2.5 rounded-xl bg-slate-50 px-3.5 py-3"><Search size={17} className="shrink-0 text-slate-400" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search students or skills..." className="w-full bg-transparent text-sm outline-none placeholder:text-slate-400" /></label>
-        <select value={category} onChange={(event) => setCategory(event.target.value)} aria-label="Filter by skill category" className="rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm font-medium text-slate-600 outline-none focus:border-blue-400"><option>All categories</option>{categories.map((item) => <option key={item}>{item}</option>)}</select>
+      <div className="sticky top-3 z-10 mb-5 rounded-3xl border border-white/80 bg-white/90 p-3 shadow-soft backdrop-blur-xl sm:p-4">
+        <label className="flex w-full items-center gap-3 rounded-full border border-slate-100 bg-slate-50/80 px-5 py-3.5"><Search size={18} className="shrink-0 text-violet-500" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search students or skills..." className="w-full bg-transparent text-sm outline-none placeholder:text-slate-400" /></label>
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter by skill category">
+          {['All categories', ...categories].map((item) => <button key={item} type="button" onClick={() => setCategory(item)} aria-pressed={category === item} className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition ${category === item ? 'bg-gradient-to-r from-blue-600 to-violet-600 text-white shadow-md shadow-violet-200' : 'border border-slate-200 bg-white text-slate-600 hover:border-violet-200 hover:text-violet-700'}`}>{item}</button>)}
+        </div>
       </div>
       <div className="mb-4 flex items-center justify-between"><p className="text-sm font-semibold text-slate-700">{students.length} student{students.length !== 1 ? 's' : ''} found</p>{(query || category !== 'All categories') && <button onClick={() => { setQuery(''); setCategory('All categories') }} className="text-xs font-bold text-blue-700 hover:underline">Clear filters</button>}</div>
-      {students.length ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{students.map((student) => <StudentCard key={student.id} student={student} onView={() => onView(student)} onRequest={() => onView(student)} />)}</div> : <EmptyState icon={Search} title="No students found" text="Try another skill name or category. Changing both search and category can help you discover more people." />}
+      {students.length ? <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">{students.map((student) => <StudentCard key={student.id} student={student} onView={() => onView(student)} onRequest={() => onView(student)} onSwap={() => onRequest(student)} />)}</div> : <EmptyState icon={Search} title="No students found" text="Try another skill name or category. Changing both search and category can help you discover more people." />}
     </>
   )
 }
@@ -395,16 +445,26 @@ function Marketplace({ students, query, setQuery, category, setCategory, onView,
 function MatchCard({ student, match, insights, aiLoading, onInsight, onRequest, compact = false }) {
   const insight = insights?.[student.id]
   return (
-    <article className={`card-hover soft-shadow rounded-2xl border border-slate-100 bg-white p-5 ${compact ? '' : 'sm:p-6'}`}>
-      <div className="flex items-start gap-3"><Avatar student={student} /><div className="min-w-0 flex-1"><h3 className="font-bold text-slate-900">{student.name}</h3><p className="mt-0.5 truncate text-xs text-slate-500">{student.university}</p></div><div className="rounded-xl bg-emerald-50 px-2.5 py-1.5 text-center"><p className="text-sm font-extrabold text-emerald-700">{match.score}%</p><p className="text-[9px] font-bold uppercase tracking-wide text-emerald-600">match</p></div></div>
-      <div className="my-4 space-y-3 rounded-xl bg-slate-50/80 p-3.5">
-        <div className="flex gap-2.5"><span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-700"><ArrowDownLeft size={14} /></span><div><p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">They can teach you</p><div className="mt-1.5 flex flex-wrap gap-1.5">{match.theyCanTeach.map((skill) => <SkillTag key={skill} tone="purple">{skill}</SkillTag>)}</div></div></div>
-        <div className="flex gap-2.5"><span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-700"><ArrowRight size={14} /></span><div><p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">You can teach them</p><div className="mt-1.5 flex flex-wrap gap-1.5">{match.youCanTeach.map((skill) => <SkillTag key={skill}>{skill}</SkillTag>)}</div></div></div>
+    <article className={`card-hover soft-shadow rounded-3xl border border-slate-100 bg-white p-5 ${compact ? '' : 'sm:p-6'}`}>
+      <div className="flex items-center gap-3">
+        <Avatar student={student} />
+        <div className="min-w-0 flex-1"><h3 className="font-bold text-slate-900">{student.name}</h3><p className="mt-0.5 truncate text-xs text-slate-500">{student.university}</p></div>
+        <div className="match-score-ring relative flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full" style={{ '--match-score': `${match.score}%` }}>
+          <div className="relative z-10 text-center"><p className="text-sm font-extrabold text-slate-900">{match.score}%</p><p className="text-[8px] font-bold uppercase tracking-wide text-slate-500">match</p></div>
+        </div>
+      </div>
+      <div className="my-4 rounded-2xl bg-slate-50/80 p-4">
+        <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-pastel-mint px-2.5 py-1 text-[10px] font-bold text-emerald-800"><Sparkles size={12} /> Perfect Match</div>
+        <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+          <div className="min-w-0"><p className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">You teach</p><div className="flex flex-wrap gap-1.5">{match.youCanTeach.map((skill) => <SkillTag key={skill} tone="yellow">{skill}</SkillTag>)}</div></div>
+          <ArrowLeftRight size={17} className="hidden text-violet-400 sm:block" />
+          <div className="min-w-0"><p className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">They teach</p><div className="flex flex-wrap gap-1.5">{match.theyCanTeach.map((skill) => <SkillTag key={skill} tone="mauve">{skill}</SkillTag>)}</div></div>
+        </div>
       </div>
       {insight && <div className="mb-3 rounded-xl border border-violet-100 bg-violet-50/70 p-3 text-xs leading-5 text-violet-900"><span className="mb-1 inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-violet-700"><Sparkles size={11} /> AI-generated</span><p>{insight}</p></div>}
       <div className="flex flex-wrap gap-2">
-        <button onClick={onRequest} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-blue-700"><Handshake size={15} /> Send exchange request</button>
-        <button onClick={() => onInsight(student, match)} disabled={aiLoading === `insight-${student.id}`} className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-bold text-slate-600 transition hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700 disabled:opacity-60">{aiLoading === `insight-${student.id}` ? <LoaderCircle size={14} className="animate-spin" /> : <Sparkles size={14} />} AI insight</button>
+        <button onClick={onRequest} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-blue-600 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-blue-700"><Handshake size={15} /> Send exchange request</button>
+        {onInsight && <button onClick={() => onInsight(student, match)} disabled={aiLoading === `insight-${student.id}`} className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 px-3 py-2.5 text-xs font-bold text-slate-600 transition hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700 disabled:opacity-60">{aiLoading === `insight-${student.id}` ? <LoaderCircle size={14} className="animate-spin" /> : <Sparkles size={14} />} AI insight</button>}
       </div>
     </article>
   )
@@ -415,7 +475,7 @@ function Matches({ matches, insights, aiLoading, onInsight, onRequest }) {
     <>
       <SectionHeading eyebrow="Made for you" title="Your reciprocal matches" description="These students offer something you want—and want something you offer. That's a two-way match." />
       <div className="mb-5 flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50/70 px-4 py-3 text-xs leading-5 text-blue-800"><Lightbulb size={17} className="shrink-0 text-blue-600" /><p>We only recommend genuine two-way matches. The score reflects how much of both students' wish lists line up.</p></div>
-      {matches.length ? <div className="grid gap-4 xl:grid-cols-2">{matches.map(({ student, match }) => <MatchCard key={student.id} student={student} match={match} insights={insights} aiLoading={aiLoading} onInsight={onInsight} onRequest={() => onRequest(student)} />)}</div> : <EmptyState icon={Heart} title="No reciprocal matches just yet" text="Add more skills to your profile, or check back as other students update theirs. Reciprocal means you can both teach and learn from each other." />}
+      {matches.length ? <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">{matches.map(({ student, match }) => <MatchCard key={student.id} student={student} match={match} insights={insights} aiLoading={aiLoading} onInsight={onInsight} onRequest={() => onRequest(student)} />)}</div> : <EmptyState icon={Heart} title="No reciprocal matches just yet" text="Add more skills to your profile, or check back as other students update theirs. Reciprocal means you can both teach and learn from each other." />}
     </>
   )
 }

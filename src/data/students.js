@@ -1,7 +1,7 @@
 export const initialStudents = [
   {
     id: 'student-a',
-    name: 'Student A',
+    name: 'Tooba',
     email: 'student.a@skillswap.pk',
     university: 'Lahore University of Management Sciences',
     department: 'Computer Science',
@@ -13,7 +13,7 @@ export const initialStudents = [
   },
   {
     id: 'student-b',
-    name: 'Student B',
+    name: 'Yasir',
     email: 'student.b@skillswap.pk',
     university: 'National University of Sciences & Technology',
     department: 'Software Engineering',

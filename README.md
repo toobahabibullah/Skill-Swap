@@ -34,7 +34,7 @@ Student profiles, the active demo account, and exchange requests persist in brow
 
 The app seeds ten realistic Pakistani university student profiles. The official reciprocal example is:
 
-- **Student A** — offers Graphic Designing; wants Python Programming.
-- **Student B** — offers Python Programming; wants Graphic Designing.
+- **Tooba** — offers Graphic Designing; wants Python Programming.
+- **Yasir** — offers Python Programming; wants Graphic Designing.
 
 Additional profiles include Sana Ali (University of the Punjab), Hamza Khan (COMSATS), Ayesha Noor (BNU), Bilal Ahmed (IBA Karachi), Zara Malik (University of Karachi), Usman Raza (GCU Lahore), Mariam Siddiqui (Aga Khan University), and Farhan Javed (UET Lahore). Some students intentionally have one-way overlaps so the recommendation list demonstrates reciprocal-only matching.
